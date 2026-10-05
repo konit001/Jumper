@@ -105,3 +105,6 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Sortify plugin auto-generated backups
+/[Aa]ssets/Plug-In/Sortify/Modules/SortifyCore/SaveFiles/Backups/
