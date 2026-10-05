@@ -46,41 +46,33 @@ public class PlayerController : Core, ISaveable
     {
         selectState();
         stateMacines.state.Do();
+        Coyote();
         move();
         flip();
         jump();
-
-        if (isGrounded())
+    }
+    void selectState()
+    {
+        if (rb.linearVelocity.y > 0.1f)
         {
-            CoyoteCounter = CoyoteTime;
+            stateMacines.set(JumpState);
+        }
+        else if (rb.linearVelocity.y < -0.1f)
+        {
+            stateMacines.set(FallState);
         }
         else
         {
-            CoyoteCounter -= Time.deltaTime;
+            if (Mathf.Abs(rb.linearVelocity.x) > 0.1f)
+            {
+                stateMacines.set(RunState);
+            }
+            else
+            {
+                stateMacines.set(IdleState);
+            }
         }
     }
-void selectState()
-{
-    if (rb.linearVelocity.y > 0.1f)
-    {
-        stateMacines.set(JumpState);
-    }
-    else if (rb.linearVelocity.y < -0.1f)
-    {
-        stateMacines.set(FallState);
-    }
-    else
-    {
-        if (Mathf.Abs(rb.linearVelocity.x) > 0.1f) 
-        {
-            stateMacines.set(RunState);
-        }
-        else
-        {
-            stateMacines.set(IdleState);
-        }
-    }
-}
 
     public void move()
     {
@@ -115,6 +107,18 @@ void selectState()
             // ปกติ -> คืนค่าฐาน
             rb.gravityScale = baseGravityScale;
             CoyoteCounter = 0f;
+        }
+    }
+
+    void Coyote()
+    {
+        if (isGrounded())
+        {
+            CoyoteCounter = CoyoteTime;
+        }
+        else
+        {
+            CoyoteCounter -= Time.deltaTime;
         }
     }
 
