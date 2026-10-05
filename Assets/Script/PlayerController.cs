@@ -100,7 +100,6 @@ void selectState()
             lastJumpTime = Time.time;
         }
 
-        // คำนวณ gravity จาก "ค่าฐาน" เสมอ ไม่คูณสะสม
         if (rb.linearVelocity.y < -0.1f)
         {
             // ตกลงมา -> ตกเร็วขึ้น
