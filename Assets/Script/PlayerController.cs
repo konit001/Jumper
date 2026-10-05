@@ -1,6 +1,4 @@
 using UnityEngine;
-public enum PlayerState { Idle, Run, Jump, Fall }
-
 public class PlayerController : Core, ISaveable
 {
     public static PlayerController instance;
