@@ -7,6 +7,11 @@ public class CollectingItem : MonoBehaviour
     {
         if (other.CompareTag("Item"))
         {
+            if(NextScene.instance != null)
+            {
+                NextScene.instance.AppleCount++;
+            }
+            
             Destroy(other.gameObject);
         }
     }
